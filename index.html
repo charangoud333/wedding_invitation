@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahipal & Sushma — 18 June 2026</title>
+<meta name="description" content="A private cinematic invitation — Mahipal & Sushma — 18 June 2026, Medak">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          'display': ['"Instrument Serif"', 'serif'],
+          'fraunces': ['"Fraunces"', 'serif'],
+          'sans': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          onyx: '#0b0b0e',
+          charcoal: '#141418',
+          parchment: '#f5efe6',
+          champagne: '#dbc5a4',
+          gold: '#c7a46a',
+          goldsoft: '#dcc6a4',
+          sage: '#8b9a8b',
+          blush: '#e5c7c1',
+          rosegold: '#d2a190',
+        }
+      }
+    }
+  }
+</script>
+<style type="text/tailwindcss">
+:root {
+  --onyx: #0b0b0e;
+  --gold: #c7a46a;
+  --champagne: #dbc5a4;
+  --sage: #8b9a8b;
+  --ivory: #f5efe6;
+  --blush: #e5c7c1;
+}
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html { scroll-behavior: smooth; }
+body {
+  background: #0b0b0e;
+  color: #f0e9de;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Noise / film grain */
+.noise {
+  position: fixed; inset: 0; pointer-events: none; z-index: 60;
+  opacity: .032;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="1" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>');
+  mix-blend-mode: screen;
+}
+
+/* Gold light rays */
+.ambient-glow {
+  position: fixed; inset:0; pointer-events:none; z-index:1;
+  background:
+    radial-gradient(900px 600px at 85% -10%, rgba(199,164,106,0.075), transparent 65%),
+    radial-gradient(800px 520px at -10% 18%, rgba(211,161,144,0.045), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, rgba(139,154,139,0.05), transparent 60%);
+}
+.vignette {
+  position: fixed; inset:0; pointer-events:none; z-index:2;
+  background: radial-gradient(1200px 800px at 50% 35%, transparent 40%, rgba(0,0,0,0.45) 100%);
+}
+
+/* Veil / Grand Reveal */
+#veil {
+  position: fixed; inset:0; z-index: 100;
+  background: #060607;
+  display:flex; align-items:center; justify-content:center;
+  transition: opacity 1.3s cubic-bezier(.4,0,.2,1), visibility 1.3s;
+}
+#veil.dismissed { opacity:0; visibility:hidden; pointer-events:none; }
+.veil-beam {
+  position: absolute; left:50%; top:0; bottom:0; width:2px;
+  background: linear-gradient(to bottom, transparent, #e7d2ad 18%, #c7a46a 50%, #e7d2ad 82%, transparent);
+  box-shadow: 0 0 30px rgba(199,164,106,.55), 0 0 100px rgba(199,164,106,.22);
+  transform: translateX(-50%);
+  transition: width 1.8s cubic-bezier(.77,0,.18,1), opacity .9s ease;
+}
+#veil.unveiling .veil-beam {
+  width: 170vw;
+  opacity: .96;
+  background: linear-gradient(to bottom, transparent, #f0ddbe 15%, #d8b77c 50%, #f0ddbe 85%, transparent);
+  box-shadow: 0 0 70px rgba(221,187,131,.6), 0 0 180px rgba(199,164,106,.32);
+}
+.veil-wash {
+  position:absolute; inset:0; opacity:0; transition: opacity 1.3s ease;
+  background: radial-gradient(ellipse 900px 650px at 50% 50%, rgba(199,164,106,0.10), transparent 70%);
+}
+#veil.unveiling .veil-wash { opacity: 1; }
+.veil-monogram {
+  position: relative; z-index: 5; text-align: center;
+  transition: transform 1.5s cubic-bezier(.22,1,.36,1), opacity .9s ease;
+}
+#veil.unveiling .veil-monogram { transform: scale(1.055); }
+.veil-ms {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(56px, 18vw, 126px);
+  color: #e8d4b5;
+  line-height: .9;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 36px rgba(199,164,106,.28);
+}
+.veil-sub {
+  font-family: "Fraunces", serif;
+  font-size: 12.5px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: #b9986b;
+  margin-top: 18px;
+}
+.veil-prompt {
+  margin-top: 40px;
+  font-size: 11.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #9f8770;
+  display: inline-flex; align-items: center; gap: 12px;
+  border: 1px solid rgba(199,164,106,.28);
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.012);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all .35s ease;
+}
+.veil-prompt:hover { border-color: rgba(199,164,106,.55); color: #e5cfaf; }
+.veil-hint { margin-top: 16px; font-size: 11.5px; color: #6e6355; letter-spacing:.04em; }
+.petal-fall { position:absolute; width:10px; height:14px; border-radius: 70% 30% 70% 30%; background: radial-gradient(circle at 30% 30%, #f3ded7, #dca99a 80%); opacity:.0; pointer-events:none; }
+
+/* Cursor trail (desktop only) */
+.cursor-dot {
+  position: fixed; width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle, #f1d9b4, #c7a46a);
+  pointer-events:none; z-index:9999; opacity:.85;
+  box-shadow: 0 0 14px rgba(199,164,106,.6);
+  transition: opacity .45s linear;
+}
+
+/* Subtle paper texture for light cards */
+.paper {
+  background-color: #f4ede2;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(199,164,106,0.06), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(211,161,144,0.05), transparent 35%);
+}
+
+/* Glass / luxe cards */
+.luxe-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,0.037), rgba(255,255,255,0.015));
+  border: 1px solid rgba(214, 188, 145, 0.17);
+  border-radius: 26px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.055),
+    0 18px 54px rgba(0,0,0,0.5);
+  overflow: hidden;
+  transition: border-color .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease;
+}
+.luxe-card::before {
+  content:"";
+  position:absolute; top:0; left:-40%;
+  width:60%; height:100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255,237,205,0.11) 50%, transparent 75%);
+  transform: skewX(-18deg);
+  opacity:0;
+  transition: left .8s ease, opacity .4s ease;
+}
+.luxe-card:hover::before { left: 130%; opacity:1; }
+.luxe-card:hover {
+  border-color: rgba(214, 188, 145, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    0 28px 70px rgba(0,0,0,0.55),
+    0 0 45px rgba(199,164,106,0.08);
+}
+
+/* Tilt cards */
+.tilt-card { transform-style: preserve-3d; will-change: transform; }
+
+/* Gold hairline */
+.gold-hair { height:1px; background: linear-gradient(90deg, transparent, rgba(199,164,106,.55), transparent); }
+
+/* Countdown numbers */
+.count-num {
+  font-family: "Fraunces", serif;
+  font-weight: 400;
+  font-size: clamp(46px, 9vw, 96px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: #f1e5d1;
+  text-shadow: 0 8px 40px rgba(199,164,106,.13);
+}
+.count-label {
+  font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: #b69771;
+}
+
+/* Floating memory cards */
+.memory-stage {
+  position: relative;
+  width: 100%;
+  min-height: 780px;
+}
+.memory-polaroid {
+  position: absolute;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #151419;
+  border: 1px solid rgba(214,188,145,.16);
+  box-shadow: 0 22px 55px rgba(0,0,0,.52);
+  cursor: pointer;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .3s ease;
+  will-change: transform;
+}
+.memory-polaroid img {
+  width:100%; height:100%; object-fit:cover; display:block;
+  filter: saturate(.92) contrast(1.03);
+  transition: transform .7s ease;
+}
+.memory-polaroid:hover { border-color: rgba(214,188,145,.34); box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 40px rgba(199,164,106,.09); }
+.memory-polaroid:hover img { transform: scale(1.035); }
+
+/* Lightbox */
+#lightbox {
+  position: fixed; inset:0; z-index: 80; background: rgba(5,5,7,.84);
+  backdrop-filter: blur(16px);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; visibility:hidden; transition: all .4s ease;
+}
+#lightbox.open { opacity:1; visibility:visible; }
+#lightbox img {
+  max-width: min(92vw, 980px); max-height: 84vh;
+  border-radius: 18px;
+  box-shadow: 0 30px 90px rgba(0,0,0,.7);
+}
+
+/* Blessing cards */
+.bless-card {
+  background: linear-gradient(180deg, rgba(255,255,255,.032), rgba(255,255,255,.014));
+  border: 1px solid rgba(214,188,145,.14);
+  border-radius: 20px;
+  padding: 22px 22px;
+  backdrop-filter: blur(14px);
+  break-inside: avoid;
+  margin-bottom: 14px;
+  transition: border-color .3s ease, transform .35s ease;
+}
+.bless-card:hover { border-color: rgba(214,188,145,.30); transform: translateY(-2px); }
+
+/* RSVP radio cards */
+.rsvp-opt {
+  border: 1px solid rgba(214,188,145,.20);
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: rgba(255,255,255,.016);
+  cursor: pointer;
+  transition: all .25s ease;
+  display:flex; align-items: center; gap:12px;
+}
+.rsvp-opt.active {
+  border-color: rgba(199,164,106,.65);
+  background: rgba(199,164,106,.07);
+  box-shadow: inset 0 0 0 1px rgba(199,164,106,.13), 0 0 28px rgba(199,164,106,.07);
+}
+.rsvp-dot {
+  width:18px; height:18px; border-radius:50%;
+  border: 1.5px solid #a68658;
+  flex-shrink:0; position:relative;
+}
+.rsvp-opt.active .rsvp-dot::after {
+  content:""; position:absolute; inset:4px; background:#d4b47e; border-radius:50%;
+}
+
+/* Buttons */
+.btn-gold {
+  display:inline-flex; align-items:center; gap:9px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(199,164,106,.45);
+  background: linear-gradient(180deg, rgba(199,164,106,.15), rgba(199,164,106,.06));
+  color: #f0d9b6;
+  font-size: 13px;
+  letter-spacing: .03em;
+  transition: all .25s ease;
+}
+.btn-gold:hover { background: rgba(199,164,106,.18); border-color: rgba(199,164,106,.7); transform: translateY(-1px); }
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  color: #d8cfc3;
+  font-size: 13px;
+  transition: all .25s ease;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,.28); color:#fff; }
+
+.magnetic { transition: transform .18s ease-out; will-change: transform; }
+
+/* Touch petal */
+.touch-petal {
+  position: fixed; pointer-events:none; z-index: 55;
+  width: 12px; height: 17px; border-radius: 70% 30% 70% 30%;
+  background: radial-gradient(circle at 30% 30%, #f3dfd6, #d7a08f);
+  opacity: .95;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+  animation: tpFade .95s ease-out forwards;
+}
+@keyframes tpFade {
+  0% { transform: translate(-50%,-50%) scale(1) rotate(var(--r,0deg)); opacity:.95;}
+  100% { transform: translate(-50%,-70px) scale(.45) rotate(calc(var(--r,0deg) + 140deg)); opacity:0;}
+}
+
+/* Shimmer text */
+.shimmer-text {
+  background: linear-gradient(90deg, #d7b680 0%, #f6e6c8 28%, #d7b680 52%, #f6e6c8 75%, #d7b680 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerMove 3.2s linear infinite;
+}
+@keyframes shimmerMove { to { background-position: 200% center; } }
+
+/* Fade up */
+.reveal { opacity:0; transform: translateY(22px); transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1); }
+.reveal.in { opacity:1; transform: translateY(0); }
+
+/* Hero vignette over photo */
+.hero-vignette {
+  background: linear-gradient(to top, rgba(11,11,14,1) 4%, rgba(11,11,14,.55) 34%, rgba(11,11,14,.16) 62%, rgba(11,11,14,.28) 100%),
+              radial-gradient(ellipse at 50% 40%, transparent 24%, rgba(11,11,14,.55) 100%);
+}
+
+/* Inputs */
+.luxe-input, .luxe-textarea {
+  width:100%;
+  background: rgba(255,255,255,.020);
+  border: 1px solid rgba(214,188,145,.21);
+  border-radius: 14px;
+  padding: 13px 15px;
+  color: #f0e6d6;
+  outline:none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+  font-size: 14.5px;
+}
+.luxe-input::placeholder, .luxe-textarea::placeholder { color: #9a8976; }
+.luxe-input:focus, .luxe-textarea:focus {
+  border-color: rgba(199,164,106,.58);
+  box-shadow: 0 0 0 3px rgba(199,164,106,.10);
+}
+
+/* Scrollbar minimal */
+::-webkit-scrollbar { width:8px; } ::-webkit-scrollbar-thumb { background:#2a2520; border-radius: 8px; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body class="antialiased">
+
+<div class="noise"></div>
+<div class="ambient-glow"></div>
+<div class="vignette"></div>
+<canvas id="bgParticles" class="fixed inset-0 w-full h-full pointer-events-none" style="z-index:3; opacity:.9;"></canvas>
+
+<!-- AUDIO -->
+<audio id="ambience" loop preload="auto" crossorigin="anonymous" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<!-- GRAND REVEAL / VEIL -->
+<div id="veil" role="dialog" aria-label="Wedding invitation unveiling">
+  <canvas id="veilParticles" class="absolute inset-0 w-full h-full"></canvas>
+  <div class="veil-beam" aria-hidden="true"></div>
+  <div class="veil-wash" aria-hidden="true"></div>
+  <div class="veil-monogram">
+    <div class="veil-ms">M<span style="font-size:.42em; vertical-align: .18em; margin:0 .12em; color:#c9a76a; opacity:.9;">✦</span>S</div>
+    <div class="veil-sub">Mahipal • Sushma</div>
+    <div class="veil-sub" style="letter-spacing:.18em; margin-top:8px; font-size:11px; color:#8f7a5f;">18 • June • 2026 — Medak</div>
+    <button id="unveilBtn" class="veil-prompt magnetic" style="margin-top:38px;">
+      <span>Touch to unveil the Invitation</span>
+      <!-- <i data-lucide="sparkles" style="width:15px;height:15px;opacity:.9"></i> -->
+    </button>
+    <!-- <div class="veil-hint">Sound on recommended • Headphones for best experience</div> -->
+  </div>
+</div>
+
+<!-- Site Header -->
+<header class="fixed top-0 left-0 right-0 z-40">
+  <div class="max-w-6xl mx-auto px-5 md:px-10 py-5 flex items-center justify-between">
+    <div class="font-display text-[22px] tracking-[0.02em]" style="color:#e5cfb1;">M<span style="color:#c7a46a;">✦</span>S</div>
+    <div class="flex items-center gap-3">
+      <button id="soundToggle" class="btn-ghost magnetic" style="padding:10px 16px; font-size:12px;">
+        <i data-lucide="volume-2" style="width:16px;height:16px;"></i>
+        <span id="soundLabel" class="hidden sm:inline">Sound</span>
+      </button>
+      <a href="#rsvp" class="btn-gold magnetic text-[12.5px]" style="padding:10px 16px;">Bless us</a>
+    </div>
+  </div>
+</header>
+
+<main id="mainContent" class="relative z-10">
+
+  <!-- HERO -->
+  <section class="relative min-h-[96vh] flex items-end md:items-center pt-20 pb-16 md:pb-10" id="hero">
+    <div class="absolute inset-0">
+      <img id="heroPhoto" src="images/hero.jpg" alt="Mahipal & Sushma"
+        class="w-full h-full object-cover object-[50%_28%]"
+        style="filter: saturate(.94) contrast(1.04) brightness(.93);" />
+      <div class="absolute inset-0 hero-vignette"></div>
+    </div>
+
+    <div class="relative w-full max-w-6xl mx-auto px-5 md:px-10">
+      <div class="max-w-3xl">
+        <div class="reveal" style="transition-delay:.15s">
+          <div class="text-[11px] tracking-[0.28em] uppercase" style="color:#c9af86;">A private cinematic invitation</div>
+          <div class="gold-hair w-24 mt-4 mb-7"></div>
+        </div>
+
+        <h1 class="reveal font-display" style="font-size: clamp(54px, 11vw, 132px); line-height:.91; letter-spacing:-.015em; color:#f3e7d4; transition-delay:.28s">
+          Mahipal<br/>
+          <span style="font-style:italic; color:#ddb98b;">&amp; Sushma</span>
+        </h1>
+
+        <div class="reveal mt-6 md:mt-8" style="transition-delay:.45s">
+          <div class="font-fraunces text-[17px] md:text-[19px]" style="color:#d8c5aa;">Erra Mahipal Goud &nbsp;•&nbsp; Rangu Sushma</div>
+          <div class="mt-2 text-[13.5px] tracking-[0.14em] uppercase" style="color:#b69771;">18 June 2026 • 7:49 AM IST • Medak, Telangana</div>
+        </div>
+
+        <div class="reveal mt-8 flex flex-wrap gap-3" style="transition-delay:.58s">
+          <a href="#events" class="btn-gold magnetic"><span>View events</span> <i data-lucide="arrow-down-right" style="width:15px;height:15px;"></i></a>
+          <a href="#venue" class="btn-ghost magnetic">Venue & Directions</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- floating gold dust near hero text -->
+    <div class="absolute right-6 md:right-20 bottom-24 md:bottom-32 opacity-60 pointer-events-none" aria-hidden="true">
+      <div style="width:120px;height:120px;border-radius:50%; background: radial-gradient(circle, rgba(199,164,106,.16), transparent 70%); filter: blur(16px);"></div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="relative py-20 md:py-28 border-t border-white/[0.07]" id="countdown">
+    <div class="max-w-6xl mx-auto px-5 md:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+        <div class="reveal">
+          <div class="text-[11px] tracking-[0.24em] uppercase" style="color:#b69771;">The Muhurtham</div>
+          <h2 class="font-display mt-3" style="font-size: clamp(36px, 5.5vw, 68px); line-height:.98; color:#f1e4cf;">18 June 2026<br/><span style="font-style:italic; color:#d8b98b;">7:49 AM</span></h2>
+          <p class="mt-4 max-w-md text-[15px] leading-relaxed" style="color:#c6b7a2;">A quiet morning light, chanting in the air, marigolds and mangala sutra — join us as two families become one.</p>
+        </div>
+        <div class="reveal" style="transition-delay:.12s">
+          <div id="countGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-7 sm:gap-12 text-center sm:text-left">
+            <div><div class="count-num" id="cd-days">—</div><div class="count-label mt-2">Days</div></div>
+            <div><div class="count-num" id="cd-hours">—</div><div class="count-label mt-2">Hours</div></div>
+            <div><div class="count-num" id="cd-mins">—</div><div class="count-label mt-2">Minutes</div></div>
+            <div><div class="count-num" id="cd-secs">—</div><div class="count-label mt-2">Seconds</div></div>
+          </div>
+          <div class="mt-5 text-[12.5px]" style="color:#9b8973;">Sri Venkateshwara Gardens, Medak • IST (UTC+5:30)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="relative py-20 md:py-28 border-t border-white/[0.07]" id="events">
+    <div class="max-w-6xl mx-auto px-5 md:px-10">
+      <div class="reveal max-w-2xl mx-auto text-center mb-12 md:mb-16">
+        <div class="text-[11px] tracking-[0.24em] uppercase" style="color:#b69771;">The Celebrations</div>
+        <h2 class="font-display mt-3" style="font-size: clamp(36px, 5.2vw, 64px); color:#f1e4cf;">Three evenings,<br/>one lifetime.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 md:gap-7">
+        <!-- Haldi -->
+        <article class="luxe-card tilt-card p-7 md:p-8 reveal" data-tilt>
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] tracking-widest uppercase" style="color:#b69771;">17 June • 7:00 PM</div>
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background: rgba(199,164,106,.10); border:1px solid rgba(199,164,106,.28);"><i data-lucide="sun" style="width:15px;height:15px; color:#d5b37c;"></i></div>
+          </div>
+          <h3 class="font-display mt-5" style="font-size: 34px; color:#f1e1c8;">Haldi</h3>
+          <p class="mt-3 text-[14.5px] leading-relaxed" style="color:#c8b8a3;">Turmeric, laughter and close family. A warm, golden evening before the vows.</p>
+          <div class="gold-hair my-5 w-full opacity-70"></div>
+          <div class="text-[13.5px]" style="color:#d3c1a7;">Chinna Kodapgal<br/><span style="color:#a99275;">Kamareddy District</span></div>
+          <div class="mt-5 flex gap-2 flex-wrap">
+            <a class="btn-ghost magnetic" style="padding:9px 14px; font-size:12.5px;" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chinna+Kodapgal+Kamareddy">Maps</a>
+            <button class="btn-ghost magnetic add-cal" data-title="Mahipal & Sushma - Haldi" data-start="2026-06-17T19:00:00+05:30" style="padding:9px 14px; font-size:12.5px;">Add to calendar</button>
+          </div>
+        </article>
+
+        <!-- Wedding -->
+        <article class="luxe-card tilt-card p-7 md:p-8 reveal" data-tilt style="transition-delay:.07s; border-color: rgba(207,175,127,.32);">
+          <div class="absolute -top-px left-8 right-8 h-px" style="background: linear-gradient(90deg, transparent, rgba(199,164,106,.7), transparent);"></div>
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] tracking-widest uppercase" style="color:#d5b784;">18 June • 7:49 AM</div>
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background: rgba(199,164,106,.13); border:1px solid rgba(199,164,106,.38);"><i data-lucide="gem" style="width:15px;height:15px; color:#e0c08a;"></i></div>
+          </div>
+          <h3 class="font-display mt-5" style="font-size: 34px; color:#f7e7cc;">Wedding</h3>
+          <p class="mt-3 text-[14.5px] leading-relaxed" style="color:#d0bea6;">Muhurtham at sunrise. Vedic chants, kanyadaan, and the tying of the mangala sutra.</p>
+          <div class="gold-hair my-5 w-full"></div>
+          <div class="text-[13.5px]" style="color:#d7c4aa;">Sri Venkateshwara Gardens<br/><span style="color:#a99275;">Medak, Telangana</span></div>
+          <div class="mt-5 flex gap-2 flex-wrap">
+            <a class="btn-gold magnetic" style="padding:9px 15px; font-size:12.5px;" target="_blank" rel="noopener" href="https://www.google.com/maps/dir//Sri+Venkateshwara+Gardens+-+Medak+City,+Hyderabad+-+Bodhan+Rd,+Medak,+Telangana+502113/@17.4261,78.5134,17z/data=!4m16!1m7!3m6!1s0x3bcc3fdec73101e1:0x49d68d418af77f33!2sSri+Venkateshwara+Gardens+-+Medak+City!8m2!3d18.0720225!4d78.2654563!16s%2Fg%2F11ckky6j_9!4m7!1m0!1m5!1m1!1s0x3bcc3fdec73101e1:0x49d68d418af77f33!2m2!1d78.265481!2d18.0720143?entry=ttu&g_ep=EgoyMDI2MDYwMy4xIKXMDSoASAFQAw%3D%3D">Open in Maps</a>
+            <button class="btn-ghost magnetic add-cal" data-title="Mahipal & Sushma - Wedding" data-start="2026-06-18T07:49:00+05:30" style="padding:9px 14px; font-size:12.5px;">Add to calendar</button>
+          </div>
+          <div class="mt-4 text-[11px] tracking-wider uppercase" style="color:#b88f5e;">Muhurtham • Please be seated by 7:20 AM</div>
+        </article>
+
+        <!-- Reception -->
+        <article class="luxe-card tilt-card p-7 md:p-8 reveal" data-tilt style="transition-delay:.14s">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] tracking-widest uppercase" style="color:#b69771;">19 June • 7:30 PM</div>
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background: rgba(199,164,106,.10); border:1px solid rgba(199,164,106,.28);"><i data-lucide="party-popper" style="width:15px;height:15px; color:#d5b37c;"></i></div>
+          </div>
+          <h3 class="font-display mt-5" style="font-size: 34px; color:#f1e1c8;">Reception</h3>
+          <p class="mt-3 text-[14.5px] leading-relaxed" style="color:#c8b8a3;">Dinner, music and blessings. Come meet the newlyweds.</p>
+          <div class="gold-hair my-5 w-full opacity-70"></div>
+          <div class="text-[13.5px]" style="color:#d3c1a7;">City Function Hall<br/><span style="color:#a99275;">Pitlam</span></div>
+          <div class="mt-5 flex gap-2 flex-wrap">
+            <a class="btn-ghost magnetic" style="padding:9px 14px; font-size:12.5px;" target="_blank" rel="noopener" href="https://www.google.com/maps/dir//6RR6%2BPH+City+Function+Hall,+Hasnapur,+Telangana+503310/@18.2507302,77.7706236,14.13z/data=!4m17!1m8!3m7!1s0x3bce85a234849c4f:0x9ec0b14b33bcd023!2sCity+Function+Hall!8m2!3d18.2418338!4d77.8114488!15sChljaXR5IGZ1bmN0aW9uIGhhbGwgcGl0bGFtWhsiGWNpdHkgZnVuY3Rpb24gaGFsbCBwaXRsYW2SARZmdW5jdGlvbl9yb29tX2ZhY2lsaXR5mgEjQ2haRFNVaE5NRzluUzBWSlEwRm5UVU5uY3poSFExQm5FQUXgAQD6AQQIABAX!16s%2Fg%2F11trrqh9wl!4m7!1m0!1m5!1m1!1s0x3bce85a234849c4f:0x9ec0b14b33bcd023!2m2!1d77.8114488!2d18.2418338?entry=ttu&g_ep=EgoyMDI2MDYwMy4xIKXMDSoASAFQAw%3D%3D">Maps</a>
+            <button class="btn-ghost magnetic add-cal" data-title="Mahipal & Sushma - Reception" data-start="2026-06-19T19:30:00+05:30" style="padding:9px 14px; font-size:12.5px;">Add to calendar</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- <p class="text-center mt-10 text-[13.2px]" style="color:#9f8b73;">Dress code: Indian festive — ivory, sage, champagne, gold. No bright neons, please.</p> -->
+    </div>
+  </section>
+
+  <!-- FLOATING MEMORIES -->
+  <section class="relative py-20 md:py-28 border-t border-white/[0.07]" id="memories">
+    <div class="max-w-6xl mx-auto px-5 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
+        <div class="reveal">
+          <div class="text-[11px] tracking-[0.24em] uppercase" style="color:#b69771;">Floating Memories</div>
+          <h2 class="font-display mt-3" style="font-size: clamp(34px, 4.8vw, 60px); color:#f1e4cf;">A quiet exhibition,<br/>just for you.</h2>
+        </div>
+        <p class="reveal max-w-sm text-[14.8px] leading-relaxed" style="color:#c3b29a;">Tap any frame. They drift, they breathe. Like being inside a gallery at midnight.</p>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-5 md:px-10">
+      <div class="memory-stage" id="memoryStage">
+        <!-- Cards positioned via JS for responsive layout, fallback absolute positions -->
+        <div class="memory-polaroid" data-src="images/memory1.jpg" style="width:min(300px, 62vw); aspect-ratio:3/4; left:4%; top:28px; transform: rotate(-3.8deg);">
+          <img loading="lazy" src="images/memory5.png" alt="Memory 1">
+        </div>
+        <div class="memory-polaroid" data-src="images/memory2.jpg" style="width:min(258px, 54vw); aspect-ratio:4/5; left:52%; top:8px; transform: rotate(2.6deg);">
+          <img loading="lazy" src="images/memory2.jpg" alt="Memory 2">
+        </div>
+        <div class="memory-polaroid" data-src="images/memory3.jpg" style="width:min(238px, 53vw); aspect-ratio:3/4; left:12%; top:340px; transform: rotate(2.2deg);">
+          <img loading="lazy" src="images/memory3.jpg" alt="Memory 3">
+        </div>
+        <div class="memory-polaroid" data-src="images/memory4.jpg" style="width:min(276px, 60vw); aspect-ratio:4/5.1; left:59%; top:300px; transform: rotate(-2.3deg);">
+          <img loading="lazy" src="images/memory4.jpg" alt="Memory 4">
+        </div>
+        <div class="memory-polaroid" data-src="images/memory1.jpg" style="width:min(220px, 50vw); aspect-ratio:3/4; left:38%; top:230px; transform: rotate(-1deg); z-index:2;">
+          <img loading="lazy" src="images/memory1.jpg" alt="Memory 5">
+        </div>
+        <div class="memory-polaroid" data-src="images/memory2.jpg" style="width:min(246px, 55vw); aspect-ratio:4/5; left:6%; top:560px; transform: rotate(-1.9deg);">
+          <img loading="lazy" src="images/memory2.jpg" alt="Memory 6">
+        </div>
+      </div>
+      <p class="text-center mt-4 text-[12.7px]" style="color:#9d8b75;">Drag / tilt your phone • Hover on desktop</p>
+    </div>
+  </section>
+
+  <!-- VENUE EXPERIENCE -->
+  <section class="relative py-20 md:py-28 border-t border-white/[0.07]" id="venue">
+    <div class="max-w-6xl mx-auto px-5 md:px-10">
+      <div class="luxe-card p-0 overflow-hidden reveal">
+        <div class="grid lg:grid-cols-[1.19fr_.81fr]">
+          <div class="relative min-h-[340px] lg:min-h-[520px]">
+            <img src="images/function_hall.jpeg" alt="Sri Venkateshwara Gardens, Medak" class="absolute inset-0 w-full h-full object-cover" loading="lazy" style="filter: saturate(.95) contrast(1.04) brightness(.92);">
+            <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(11,11,14,.15) 0%, rgba(11,11,14,.45) 100%), radial-gradient(circle at 30% 40%, transparent, rgba(0,0,0,.35));"></div>
+            <div class="absolute left-6 bottom-6 md:left-9 md:bottom-8">
+              <div class="text-[11px] tracking-widest uppercase" style="color:#d5bd95;">Wedding Venue</div>
+              <div class="font-display text-[30px] md:text-[38px]" style="color:#f6e9d4;">Sri Venkateshwara Gardens</div>
+            </div>
+          </div>
+          <div class="p-8 md:p-11 flex flex-col justify-center" style="background: linear-gradient(180deg, rgba(255,255,255,.026), rgba(255,255,255,.012));">
+            <h3 class="font-display text-[34px] md:text-[40px]" style="color:#f0dfc6;">Find your way</h3>
+            <p class="mt-3 text-[14.8px] leading-relaxed" style="color:#c7b5a0;">Medak town, Telangana. Covered mandapam, ample parking, 6 min from Medak Bus Stand. Please arrive early for the muhurtham.</p>
+            <div class="mt-7 space-y-3 text-[14px]" style="color:#d6c3a9;">
+              <div class="flex gap-3"><i data-lucide="map-pin" style="width:16px;height:16px; margin-top:2px; color:#d0b080;"></i> Sri Venkateshwara Gardens, Medak – 502110</div>
+              <div class="flex gap-3"><i data-lucide="clock-3" style="width:16px;height:16px; margin-top:2px; color:#d0b080;"></i> Seating opens 6:45 AM • Muhurtham 7:49 AM</div>
+              <div class="flex gap-3"><i data-lucide="parking-circle" style="width:16px;height:16px; margin-top:2px; color:#d0b080;"></i> Valet available • Wheelchair accessible</div>
+            </div>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sri+Venkateshwara+Gardens+Medak" class="btn-gold magnetic">Open in Google Maps</a>
+              <button id="copyVenueBtn" class="btn-ghost magnetic">Copy address</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMILIES -->
+  <section class="relative py-20 md:py-28 border-t border-white/[0.07]" id="families">
+    <div class="max-w-5xl mx-auto px-5 md:px-10">
+      <div class="reveal text-center max-w-xl mx-auto mb-12 md:mb-16">
+        <div class="text-[11px] tracking-[0.24em] uppercase" style="color:#b69771;">With the blessings of</div>
+        <h2 class="font-display mt-3" style="font-size: clamp(34px, 4.6vw, 56px); color:#f1e4cf;">Our Families</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-14 md:gap-10">
+        <!-- Groom side -->
+        <div class="reveal text-center">
+          <div class="mx-auto w-[108px] h-[108px] rounded-full flex items-center justify-center" style="background: radial-gradient(circle at 35% 30%, #2a2520, #151318); border:1px solid rgba(199,164,106,.36); box-shadow: inset 0 0 30px rgba(199,164,106,.07), 0 14px 40px rgba(0,0,0,.45);">
+            <span class="font-display text-[30px]" style="color:#e0c698;">S&S</span>
+          </div>
+          <div class="mt-5 text-[11.5px] tracking-widest uppercase" style="color:#b69771;">Groom's Parents</div>
+          <div class="mt-2 font-display text-[26px]" style="color:#f0debe;">Sri Erra Saya Goud</div>
+          <div class="font-display text-[26px]" style="color:#f0debe;">&amp; Smt. Erra Susheela</div>
+          <div class="mt-3 text-[13.8px]" style="color:#bfa68b;">Chinna Kodapgal, Kamareddy</div>
+        </div>
+
+        <!-- Bride side -->
+        <div class="reveal text-center" style="transition-delay:.08s">
+          <div class="mx-auto w-[108px] h-[108px] rounded-full flex items-center justify-center" style="background: radial-gradient(circle at 35% 30%, #2a2520, #151318); border:1px solid rgba(199,164,106,.36); box-shadow: inset 0 0 30px rgba(199,164,106,.07), 0 14px 40px rgba(0,0,0,.45);">
+            <span class="font-display text-[30px]" style="color:#e0c698;">D&K</span>
+          </div>
+          <div class="mt-5 text-[11.5px] tracking-widest uppercase" style="color:#b69771;">Bride's Parents</div>
+          <div class="mt-2 font-display text-[26px]" style="color:#f0debe;">Sri Rangu Darshan Goud</div>
+          <div class="font-display text-[26px]" style="color:#f0debe;">&amp; Smt. Rangu Kalpana</div>
+          <div class="mt-3 text-[13.8px]" style="color:#bfa68b;">Pathur, Medak</div>
+        </div>
+      </div>
+
+      <p class="text-center mt-12 text-[14.5px] leading-relaxed max-w-2xl mx-auto" style="color:#c2af95;">With gratitude to our grandparents, elders and extended family who raised us with love, faith and endless laddoos.</p>
+    </div>
+  </section>
+
+  <!-- WALL OF BLESSINGS -->
+  <section class="relative py-20 md:py-28 border-t border-white/[0.07]" id="blessings">
+    <div class="max-w-6xl mx-auto px-5 md:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+        <div class="reveal">
+          <div class="text-[11px] tracking-[0.24em] uppercase" style="color:#b69771;">Wall of Blessings</div>
+          <h2 class="font-display mt-3" style="font-size: clamp(34px, 4.5vw, 54px); color:#f1e4cf;">Words that stay.</h2>
+        </div>
+        <button id="openBlessModal" class="btn-gold magnetic self-start">Leave a blessing</button>
+      </div>
+
+      <div id="blessingsMasonry" class="reveal" style="columns:1; column-gap:14px;">
+        <!-- JS populates -->
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP / BLESS US -->
+  <section class="relative py-22 md:py-32 border-t border-white/[0.07]" id="rsvp">
+    <div class="max-w-3xl mx-auto px-5 md:px-10">
+      <div class="luxe-card p-8 md:p-12 reveal text-center">
+        <div id="rsvpFormWrap">
+          <div class="text-[11px] tracking-[0.24em] uppercase" style="color:#b69771;">Bless us with your presence</div>
+          <h2 class="font-display mt-3" style="font-size: clamp(32px, 4.5vw, 54px); color:#f3e5cc;">Will you be there?</h2>
+
+          <form id="rsvpForm" class="mt-9 text-left max-w-xl mx-auto space-y-5">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input class="luxe-input" name="name" placeholder="Your name" required />
+              <input class="luxe-input" name="place" placeholder="City / Village (optional)" />
+            </div>
+
+            <div class="space-y-3 pt-2">
+              <div class="rsvp-opt" data-value="yes">
+                <div class="rsvp-dot"></div>
+                <div>
+                  <div class="font-medium" style="color:#f0dfc5;">Certainly, I'll be there</div>
+                  <div class="text-[12.8px]" style="color:#b99c7a;">Can't wait to celebrate with you both.</div>
+                </div>
+              </div>
+              <div class="rsvp-opt" data-value="try">
+                <div class="rsvp-dot"></div>
+                <div>
+                  <div class="font-medium" style="color:#f0dfc5;">I'll try my best</div>
+                  <div class="text-[12.8px]" style="color:#b99c7a;">Will confirm closer to the date.</div>
+                </div>
+              </div>
+              <div class="rsvp-opt" data-value="blessings">
+                <div class="rsvp-dot"></div>
+                <div>
+                  <div class="font-medium" style="color:#f0dfc5;">Sending blessings from afar</div>
+                  <div class="text-[12.8px]" style="color:#b99c7a;">Won't make it, but with you in spirit.</div>
+                </div>
+              </div>
+              <input type="hidden" name="attendance" id="attendanceVal" required />
+            </div>
+
+            <div>
+              <textarea class="luxe-textarea" name="wish" rows="3" placeholder="A wish for Mahipal & Sushma (optional)"></textarea>
+            </div>
+
+            <button class="btn-gold w-full justify-center py-[14px] text-[14px]" type="submit">Send my blessings</button>
+            <p class="text-center text-[12px]" style="color:#9a8570;">Your response is saved privately.</p>
+          </form>
+        </div>
+
+        <div id="rsvpThanks" class="hidden py-6">
+          <div class="font-display text-[46px] md:text-[60px] shimmer-text">Thank you</div>
+          <p class="mt-3 text-[15.5px]" style="color:#d4c0a6;">Your blessings mean a lot to us.<br/>See you at the wedding.</p>
+          <div class="mt-6 text-[12.5px] tracking-widest uppercase" style="color:#b6956d;">Mahipal &amp; Sushma</div>
+          <button id="rsvpEdit" class="mt-8 btn-ghost">Edit response</button>
+        </div>
+      </div>
+
+      <p class="text-center mt-7 text-[13.2px]" style="color:#9c8871;">contact 6303619425 for any inquiries</p>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/[0.07] py-14 text-center">
+    <div class="font-display text-[30px]" style="color:#e4cfb0;">M<span style="color:#c7a46a;">✦</span>S</div>
+    <div class="mt-3 text-[13px] tracking-wider" style="color:#a78c6b;">18 • JUNE • 2026 • MEDAK</div>
+    <div class="mt-6 text-[12.5px]" style="color:#7c6b59;">Crafted with ❤️ by Charan</div>
+    <div class="mt-8 text-[11.5px]" style="color:#5e4f3f;">© charan</div>
+  </footer>
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" aria-hidden="true">
+  <button id="lightboxClose" class="absolute top-5 right-5 btn-ghost" style="padding:10px 14px;">Close</button>
+  <img id="lightboxImg" src="" alt="Memory enlarged">
+</div>
+
+<!-- Blessings Modal -->
+<div id="blessModal" class="fixed inset-0 z-[75] hidden" aria-hidden="true">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-[10px]" id="blessModalBg"></div>
+  <div class="relative min-h-full flex items-center justify-center p-5">
+    <div class="luxe-card w-full max-w-lg p-7 md:p-8">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-[30px]" style="color:#f0dcc0;">Leave a blessing</h3>
+        <button id="blessModalClose" class="btn-ghost" style="padding:8px 12px;">Close</button>
+      </div>
+      <form id="blessForm" class="mt-5 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <input class="luxe-input" name="bname" placeholder="Your name" required />
+          <input class="luxe-input" name="bplace" placeholder="City (optional)" />
+        </div>
+        <textarea class="luxe-textarea" name="btext" rows="3" placeholder="Your blessing…" required maxlength="210"></textarea>
+        <button class="btn-gold w-full justify-center" type="submit">Post blessing</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Music pill (mobile friendly) -->
+<div class="fixed bottom-4 right-4 z-50 flex items-center gap-2 px-3 py-2 rounded-full" style="background: rgba(18,16,17,.72); border:1px solid rgba(199,164,106,.28); backdrop-filter: blur(14px);">
+  <button id="soundToggleFloat" class="flex items-center gap-2 text-[12.5px]" style="color:#d7c0a2;">
+    <i data-lucide="music" style="width:14px;height:14px;"></i>
+    <span id="soundLabelFloat">Sound off</span>
+  </button>
+</div>
+
+<script>
+lucide.createIcons();
+
+/* ---------- Tiny chime synth ---------- */
+let audioCtx;
+function chime(freq=660, time=0.12, vol=.045){
+  try {
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.value = freq;
+    o.type = 'sine';
+    g.gain.setValueAtTime(0, audioCtx.currentTime);
+    g.gain.linearRampToValueAtTime(vol, audioCtx.currentTime + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + time);
+    o.start(); o.stop(audioCtx.currentTime + time + 0.03);
+  } catch(e){}
+}
+
+/* ---------- Gold particle background ---------- */
+(function bgParticles(){
+  const canvas = document.getElementById('bgParticles');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+  const isMobile = window.innerWidth < 768;
+  const count = isMobile ? 56 : 102;
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize(); window.addEventListener('resize', resize);
+  for(let i=0;i<count;i++){
+    particles.push({
+      x: Math.random()*w,
+      y: Math.random()*h,
+      r: Math.random()*1.45 + 0.35,
+      vx: (Math.random()-0.5)*0.18,
+      vy: (Math.random()-0.5)*0.18,
+      a: Math.random()*0.55 + 0.22
+    });
+  }
+  function tick(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p=>{
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>w) p.vx*=-1;
+      if(p.y<0||p.y>h) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(210,176,120,${p.a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ---------- Veil particles ---------- */
+(function veilParticles(){
+  const canvas = document.getElementById('veilParticles');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w,h, pts=[];
+  function resize(){ w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  for(let i=0;i<90;i++) pts.push({x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.7+0.4, s: Math.random()*0.35+0.12, a: Math.random()*0.6+0.28});
+  function loop(){
+    ctx.clearRect(0,0,w,h);
+    pts.forEach(p=>{
+      p.y -= p.s;
+      if(p.y < -10){ p.y = h+10; p.x = Math.random()*w; }
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(222,186,124,${p.a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ---------- Unveil flow ---------- */
+const veil = document.getElementById('veil');
+const unveilBtn = document.getElementById('unveilBtn');
+const ambience = document.getElementById('ambience');
+let soundOn = false;
+async function startSound(){
+  try{
+    ambience.volume = 0.38;
+    await ambience.play();
+    soundOn = true;
+    updateSoundUI();
+  }catch(e){ soundOn=false; updateSoundUI(); }
+}
+function updateSoundUI(){
+  document.getElementById('soundLabel').textContent = soundOn ? 'Sound on' : 'Sound';
+  document.getElementById('soundLabelFloat').textContent = soundOn ? 'Sound on' : 'Sound off';
+}
+unveilBtn.addEventListener('click', async ()=>{
+  chime(720, .18, .055);
+  veil.classList.add('unveiling');
+  try{ if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); }catch(e){}
+  await startSound();
+  // Petals burst
+  for(let i=0;i<18;i++){
+    setTimeout(()=>{
+      const el = document.createElement('div');
+      el.className='petal-fall';
+      el.style.left = (15+Math.random()*70)+'%';
+      el.style.top = (10+Math.random()*70)+'%';
+      el.style.transform = `rotate(${Math.random()*360}deg)`;
+      veil.appendChild(el);
+      el.animate([
+        {opacity:0, transform:`translateY(0px) rotate(0deg)`},
+        {opacity:.88, offset:.2},
+        {opacity:0, transform:`translateY(-70px) rotate(160deg)`}
+      ], {duration: 1200+Math.random()*600, easing:'ease-out'}).onfinish=()=>el.remove();
+    }, i*55);
+  }
+  setTimeout(()=>{
+    veil.classList.add('dismissed');
+    chime(880,.22,.05);
+    revealOnScroll();
+  }, 1480);
+});
+
+/* ---------- Sound toggles ---------- */
+function toggleSound(){
+  if(!soundOn){
+    startSound();
+  } else {
+    ambience.pause();
+    soundOn=false; updateSoundUI();
+  }
+}
+document.getElementById('soundToggle').addEventListener('click', toggleSound);
+document.getElementById('soundToggleFloat').addEventListener('click', toggleSound);
+
+/* ---------- Countdown ---------- */
+const target = new Date('2026-06-18T07:49:00+05:30').getTime();
+function pad(n){ return String(n).padStart(2,'0');}
+function updateCountdown(){
+  const now = Date.now();
+  let diff = Math.max(0, target - now);
+  const days = Math.floor(diff / 86400000); diff %= 86400000;
+  const hrs = Math.floor(diff / 3600000); diff %= 3600000;
+  const mins = Math.floor(diff / 60000); diff %= 60000;
+  const secs = Math.floor(diff / 1000);
+  const set = (id,val)=>{
+    const el = document.getElementById(id);
+    if(el && el.textContent != val){
+      el.textContent = val;
+      el.animate([{transform:'translateY(6px)', opacity:.7},{transform:'translateY(0)', opacity:1}], {duration:340, easing:'cubic-bezier(.22,1,.36,1)'});
+    }
+  };
+  set('cd-days', days);
+  set('cd-hours', pad(hrs));
+  set('cd-mins', pad(mins));
+  set('cd-secs', pad(secs));
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ---------- Reveal on scroll ---------- */
+const revealEls = [...document.querySelectorAll('.reveal')];
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+},{threshold:.14});
+function revealOnScroll(){ revealEls.forEach(el=>io.observe(el)); }
+
+/* ---------- Cursor trail (desktop) ---------- */
+if(window.matchMedia('(pointer:fine)').matches){
+  let last = 0;
+  window.addEventListener('mousemove', (e)=>{
+    const now = performance.now();
+    if(now-last < 26) return;
+    last = now;
+    const d = document.createElement('div');
+    d.className='cursor-dot';
+    d.style.left = e.clientX+'px';
+    d.style.top = e.clientY+'px';
+    document.body.appendChild(d);
+    setTimeout(()=>{ d.style.opacity='0'; }, 60);
+    setTimeout(()=>d.remove(), 420);
+  });
+}
+
+/* ---------- Touch petals (mobile) ---------- */
+let touchLast = 0;
+window.addEventListener('touchmove', (e)=>{
+  const t = e.touches[0];
+  if(!t) return;
+  const now = Date.now();
+  if(now - touchLast < 55) return;
+  touchLast = now;
+  const p = document.createElement('div');
+  p.className='touch-petal';
+  p.style.left = t.clientX+'px';
+  p.style.top = t.clientY+'px';
+  p.style.setProperty('--r', (Math.random()*120-60)+'deg');
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(), 980);
+}, {passive:true});
+
+/* ---------- Magnetic buttons ---------- */
+document.querySelectorAll('.magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove', e=>{
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width/2;
+    const y = e.clientY - r.top - r.height/2;
+    btn.style.transform = `translate(${x*0.16}px, ${y*0.28}px)`;
+  });
+  btn.addEventListener('mouseleave', ()=>{ btn.style.transform='translate(0,0)'; });
+});
+
+/* ---------- Tilt cards ---------- */
+document.querySelectorAll('[data-tilt]').forEach(card=>{
+  const strength = 9;
+  card.addEventListener('mousemove', e=>{
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(900px) rotateY(${px*strength}deg) rotateX(${-py*strength}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', ()=>{ card.style.transform='perspective(900px) rotateY(0deg) rotateX(0deg)'; });
+});
+
+/* ---------- Memories floating / tilt / lightbox ---------- */
+const memoryCards = [...document.querySelectorAll('.memory-polaroid')];
+memoryCards.forEach((card, i)=>{
+  let baseX = 0, baseY = 0;
+  // subtle float
+  const floatAmp = 6 + Math.random()*5;
+  const floatSpeed = 0.0009 + Math.random()*0.0006;
+  const phase = Math.random()*Math.PI*2;
+  function floatLoop(t){
+    const y = Math.sin(t*floatSpeed + phase) * floatAmp;
+    card.style.transform = `translate(${baseX}px, ${baseY + y}px) rotate(${card.dataset.rot || 0}deg)`;
+    requestAnimationFrame(floatLoop);
+  }
+  requestAnimationFrame(floatLoop);
+
+  card.addEventListener('mousemove', e=>{
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left)/r.width - .5;
+    const py = (e.clientY - r.top)/r.height - .5;
+    baseX = px * 10; baseY = py * 8;
+  });
+  card.addEventListener('mouseleave', ()=>{ baseX=0; baseY=0; });
+
+  card.addEventListener('click', ()=>{
+    openLightbox(card.dataset.src);
+    chime(640,.14,.045);
+  });
+});
+
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+function openLightbox(src){
+  lbImg.src = src;
+  lb.classList.add('open');
+}
+document.getElementById('lightboxClose').addEventListener('click', ()=> lb.classList.remove('open'));
+lb.addEventListener('click', (e)=>{ if(e.target===lb) lb.classList.remove('open'); });
+
+/* Device tilt parallax for memories */
+if(window.DeviceOrientationEvent){
+  window.addEventListener('deviceorientation', e=>{
+    const gx = (e.gamma || 0) / 30;
+    const gy = (e.beta || 0) / 45;
+    memoryCards.forEach((card, i)=>{
+      card.style.marginLeft = (gx * (i%2?6:-6))+'px';
+      card.style.marginTop = (gy * 4)+'px';
+    });
+  }, true);
+}
+
+/* ---------- Blessings wall ---------- */
+const defaultBlessings = [
+  {name:"Swaroopa & Raja Goud", text:"May your life together be filled with endless laughter and unwavering companionship. So happy for you both!"},
+  {name:"Charan & Vasthav", text:"Wishing Mahipal anna & Sushma vadina a lifetime of love and understanding.!"},
+  {name:"Minnu & Chinnu", text:"Congratulations Mahipal Mama and Sushma Atthamma! Wishing you both a lifetime of cherished moments and unwavering companionship."},
+  // {name:"Sneha R.", place:"Bengaluru", text:"Two of the kindest people I know. Your story is my favorite. Cheers to forever."}
+];
+let blessings = JSON.parse(localStorage.getItem('ms_blessings_v1') || 'null') || defaultBlessings;
+
+function renderBlessings(){
+  const wrap = document.getElementById('blessingsMasonry');
+  wrap.innerHTML = '';
+  blessings.forEach(b=>{
+    const div = document.createElement('div');
+    div.className='bless-card';
+    div.innerHTML = `<div style="color:#e0cba9; font-family:'Fraunces', serif; font-size:16.4px; line-height:1.55;">“${b.text}”</div>
+    <div class="mt-3 text-[12.8px]" style="color:#b69771;">— ${b.name}${b.place? ' • '+b.place:''}</div>`;
+    wrap.appendChild(div);
+  });
+  // responsive columns
+  const setCols = ()=>{
+    wrap.style.columns = window.innerWidth >= 980 ? '3' : window.innerWidth >= 640 ? '2' : '1';
+  };
+  setCols();
+  window.addEventListener('resize', setCols, {once:true});
+}
+renderBlessings();
+
+const blessModal = document.getElementById('blessModal');
+document.getElementById('openBlessModal').addEventListener('click', ()=>{ blessModal.classList.remove('hidden'); chime(560,.12,.04); });
+document.getElementById('blessModalClose').addEventListener('click', ()=> blessModal.classList.add('hidden'));
+document.getElementById('blessModalBg').addEventListener('click', ()=> blessModal.classList.add('hidden'));
+
+document.getElementById('blessForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  blessings.unshift({
+    name: fd.get('bname'),
+    place: fd.get('bplace'),
+    text: fd.get('btext')
+  });
+  localStorage.setItem('ms_blessings_v1', JSON.stringify(blessings));
+  renderBlessings();
+  blessModal.classList.add('hidden');
+  e.target.reset();
+  chime(780,.2,.05);
+});
+
+/* ---------- RSVP ---------- */
+const rsvpOpts = document.querySelectorAll('.rsvp-opt');
+const attendanceVal = document.getElementById('attendanceVal');
+rsvpOpts.forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    rsvpOpts.forEach(o=>o.classList.remove('active'));
+    opt.classList.add('active');
+    attendanceVal.value = opt.dataset.value;
+    chime(600,.1,.04);
+  });
+});
+
+const rsvpForm = document.getElementById('rsvpForm');
+const rsvpFormWrap = document.getElementById('rsvpFormWrap');
+const rsvpThanks = document.getElementById('rsvpThanks');
+
+function showThanks(){
+  rsvpFormWrap.classList.add('hidden');
+  rsvpThanks.classList.remove('hidden');
+  // confetti petals
+  for(let i=0;i<28;i++){
+    setTimeout(()=>{
+      const p = document.createElement('div');
+      p.className='touch-petal';
+      p.style.left = (20+Math.random()*60)+'%';
+      p.style.top = '58%';
+      p.style.position='fixed';
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(), 980);
+    }, i*45);
+  }
+}
+
+const savedRsvp = JSON.parse(localStorage.getItem('ms_rsvp_v1') || 'null');
+if(savedRsvp){
+  showThanks();
+}
+
+rsvpForm.addEventListener('submit', e=>{
+  e.preventDefault();
+  if(!attendanceVal.value){ alert('Please choose your response.'); return; }
+  const fd = new FormData(rsvpForm);
+  const data = Object.fromEntries(fd.entries());
+  localStorage.setItem('ms_rsvp_v1', JSON.stringify(data));
+  // also push wish to blessings if provided
+  if(data.wish && data.wish.trim().length > 4){
+    blessings.unshift({name: data.name || "A well-wisher", place: data.place || "", text: data.wish.trim()});
+    localStorage.setItem('ms_blessings_v1', JSON.stringify(blessings));
+    renderBlessings();
+  }
+  showThanks();
+  chime(820,.22,.052);
+});
+
+document.getElementById('rsvpEdit').addEventListener('click', ()=>{
+  rsvpThanks.classList.add('hidden');
+  rsvpFormWrap.classList.remove('hidden');
+});
+
+/* ---------- Calendar buttons ---------- */
+document.querySelectorAll('.add-cal').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const title = encodeURIComponent(btn.dataset.title);
+    const start = btn.dataset.start.replace(/[-:]/g,'').replace('+05:30','');
+    // Simple google calendar link (1hr duration for example)
+    const endDate = new Date(btn.dataset.start);
+    endDate.setHours(endDate.getHours()+2);
+    const pad2 = n=> String(n).padStart(2,'0');
+    const fmt = d => d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + pad2(d.getMinutes()) + '00';
+    const endStr = fmt(endDate);
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${endStr}&ctz=Asia/Kolkata`;
+    window.open(url, '_blank');
+    chime(520,.11,.04);
+  });
+});
+
+/* ---------- Copy venue ---------- */
+document.getElementById('copyVenueBtn')?.addEventListener('click', async ()=>{
+  const txt = "Sri Venkateshwara Gardens, Medak, Telangana - 502110";
+  try { await navigator.clipboard.writeText(txt); } catch(e){}
+  const b = document.getElementById('copyVenueBtn');
+  const prev = b.textContent;
+  b.textContent = 'Copied!';
+  setTimeout(()=> b.textContent = prev, 1400);
+  chime(700,.11,.04);
+});
+
+/* ---------- Init reveals after first paint ---------- */
+setTimeout(revealOnScroll, 120);
+
+</script>
+</body>
+</html>
